@@ -35,7 +35,7 @@ const GK_NAMES = ["", "Ahmad Abuusba", "Alexander Matulic", "Daniel Zubanovic", 
 const OUTFIELD_NAMES = [
   "", "Adam Aboujaber", "Alec Timmins", "Billy Klanja", "Charlie Hughes",
   "Cristian Miano", "Diaz Macinkovic", "Dominik Nadstazik", "Hussain Taqi", "Isaac Gayed",
-  "Joshua Scaranto", "Kayden Colomiere", "Kojo-Derrick Sarfo-Sarpong", "Kristian Juresic", "Louis (Gigi) Spianato",
+  "James Svigos", "Joseph", "Joshua Scaranto", "Kayden Colomiere", "Kojo-Derrick Sarfo-Sarpong", "Kristian Juresic", "Louis (Gigi) Spianato",
   "Lukas Ciganj", "Mehran Ehsani", "Mogeeb Mougadam", "Morwan Eisa", "Nawid Ahmadi", "Roger Moniaga",
   "Rohullah Darwishi", "Sean Mubvumbi", "Thada Jupamattang", "Thomas (Tommie) Chahla",
   "Xander Macinkovic", "Xavier Munaretti", "Other"
@@ -52,7 +52,7 @@ const OPPOSITION_TEAMS = [
   "", "Altona Magic", "Avondale", "Brunswick Juventus", "George Cross",
   "Heidelberg Utd", "Hume City", "Melbourne City", "Melbourne Knights",
   "Northcote City", "Oakleigh Cannons", "Preston Lions", "South Melbourne",
-  "St Albans"
+  "St Albans", "Other"
 ];
 
 // Returns array of 10 position labels (slots 2-11, after GK) for a formation
@@ -1626,7 +1626,7 @@ function App() {
 
         {/* HOME TEAM SUMMARY */}
         <div style={{ background: CARD_BG, borderRadius: 10, padding: "12px 14px", marginBottom: 14, border: `1px solid ${BORDER}` }}>
-          {sectionHeader(`🔵 ${ourLabel} — Team Totals`)}
+          {sectionHeader(`🔵 ${ourLabel} — Team Stats`)}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             {/* Shots */}
             <div style={{ textAlign: "center", flex: 1 }}>
