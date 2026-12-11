@@ -6,10 +6,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Game Day" />
-  <meta name="theme-color" content="#8fd694" />
+  <meta name="theme-color" content="#1b5fa8" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>Game Day — Bentleigh Greens FC</title>
+  <title>Game Day — Dandenong City SC</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
@@ -30,11 +30,15 @@
   <script type="text/babel">
 const { useState, useEffect, useRef } = React;
 
-const GK_NAMES = ["", "Yianni", "Luka", "Harry", "Kai", "Konnor"];
+// Dandenong City full squad (U20 & U23 combined)
+const GK_NAMES = ["", "Ahmad Abuusba", "Alexander Matulic", "Daniel Zubanovic", "Kobe Magdich"];
 const OUTFIELD_NAMES = [
-  "", "Akoch", "Alex", "Andreas", "Ante", "Ben", "Brady", "Bryn", "Deng", "Dom", "Hamish",
-  "Hudson", "Huss", "Jack", "Jamie", "Jimmy", "Johnny", "Kaz", "Kirk", "Luke", "Mani", "Michael", "Nathan", "Nicky",
-  "Novak", "Raph", "Roger", "Sam G", "Sam S", "Sarp", "Will", "Zion", "Other"
+  "", "Adam Aboujaber", "Alec Timmins", "Billy Klanja", "Charlie Hughes",
+  "Cristian Miano", "Diaz Macinkovic", "Dominik Nadstazik", "Hussain Taqi", "Isaac Gayed",
+  "Joshua Scaranto", "Kayden Colomiere", "Kojo-Derrick Sarfo-Sarpong", "Kristian Juresic", "Louis (Gigi) Spianato",
+  "Lukas Ciganj", "Mehran Ehsani", "Mogeeb Mougadam", "Morwan Eisa", "Nawid Ahmadi", "Roger Moniaga",
+  "Rohullah Darwishi", "Sean Mubvumbi", "Thada Jupamattang", "Thomas (Tommie) Chahla",
+  "Xander Macinkovic", "Xavier Munaretti", "Other"
 ];
 
 const FORMATIONS = [
@@ -43,10 +47,12 @@ const FORMATIONS = [
   "4-1-4-1", "4-3-2-1", "4-2-2-2"
 ];
 
+// 2027 NPL Victoria opposition clubs (the other 13, Dandenong City is home)
 const OPPOSITION_TEAMS = [
-  "", "Sth Melbourne", "Altona Magic", "Green Gully", "Dandy Thunder",
-  "Dandy City", "Preston Lions", "Oakleigh Cannons", "St Albans",
-  "Melbourne City", "Heidelberg Utd"
+  "", "Altona Magic", "Avondale", "Brunswick Juventus", "George Cross",
+  "Heidelberg Utd", "Hume City", "Melbourne City", "Melbourne Knights",
+  "Northcote City", "Oakleigh Cannons", "Preston Lions", "South Melbourne",
+  "St Albans"
 ];
 
 // Returns array of 10 position labels (slots 2-11, after GK) for a formation
@@ -91,12 +97,13 @@ const initialHomePlayers = [...initialStarting, ...initialSubs17];
 const initialHomeTeamStats = { corners: 0, subs: 0, penalties: 0, insideBox: 0, outsideBox: 0, entry18: 0 };
 const initialAwayTeamStats = { goals: 0, shotsOn: 0, shotsOff: 0, corners: 0, fouls: 0, yellow: 0, red: 0, offsides: 0, subs: 0, penalties: 0, insideBox: 0, outsideBox: 0, entry18: 0 };
 
-const BG_GREEN = "#1a7a3c";
-const BG_DARK = "#0d1f15";
-const ACCENT = "#2ecc71";
-const GOLD = "#f0c040";
-const CARD_BG = "#132b1c";
-const BORDER = "#1e4d2b";
+// Dandenong City SC theme — blue / red / white (Hajduk heritage)
+const BG_GREEN = "#1b5fa8";   // primary blue (name kept for minimal diff)
+const BG_DARK = "#0a1829";    // deep navy background
+const ACCENT = "#3d8ee0";     // bright sky blue
+const GOLD = "#f0c040";       // kept for GK highlight + report button
+const CARD_BG = "#112a45";    // dark blue card
+const BORDER = "#1d4a78";     // blue border
 
 // Tap the number to increment — no button shown
 function TapCell({ value, onInc, color = ACCENT }) {
@@ -159,7 +166,7 @@ function ConfirmDialog({ message, onConfirm, onCancel, confirmLabel = "Reset" })
         <div style={{ color: "#aaa", fontSize: 13, marginBottom: 20 }}>{message}</div>
         <div style={{ display: "flex", gap: 10, justifyContent: "center" }}>
           <button onClick={onCancel} style={{
-            background: "#1a3a26", color: "#aaa", border: `1px solid ${BORDER}`,
+            background: "#16365c", color: "#aaa", border: `1px solid ${BORDER}`,
             borderRadius: 7, padding: "8px 20px", fontWeight: 700, cursor: "pointer", fontSize: 14
           }}>Cancel</button>
           <button onClick={onConfirm} style={{
@@ -198,7 +205,7 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
   };
 
   const inputSt = {
-    background: "#0a1a0f", color: "#fff", border: `1px solid ${BORDER}`,
+    background: "#0a1524", color: "#fff", border: `1px solid ${BORDER}`,
     borderRadius: 6, padding: "7px 10px", fontSize: 13, outline: "none", width: "100%", boxSizing: "border-box"
   };
 
@@ -232,7 +239,7 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
     return (
       <div style={{
         display: "flex", alignItems: "center", gap: 8,
-        background: i % 2 === 0 ? CARD_BG : "#0e2218",
+        background: i % 2 === 0 ? CARD_BG : "#102640",
         borderRadius: 7, padding: "8px 10px", border: `1px solid ${BORDER}`
       }}>
         <input
@@ -256,7 +263,7 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
             style={{ ...selectSt, flex: 1 }}
           >
             {GK_NAMES.map(n => (
-              <option key={n} value={n} style={{ background: "#0a1a0f" }}>{n || "— Select GK —"}</option>
+              <option key={n} value={n} style={{ background: "#0a1524" }}>{n || "— Select GK —"}</option>
             ))}
           </select>
         ) : (
@@ -266,7 +273,7 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
             style={{ ...selectSt, flex: 1 }}
           >
             {availableNames.map(n => (
-              <option key={n} value={n} style={{ background: "#0a1a0f" }}>{n || "— Select Player —"}</option>
+              <option key={n} value={n} style={{ background: "#0a1524" }}>{n || "— Select Player —"}</option>
             ))}
           </select>
         )}
@@ -278,17 +285,17 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
     <div style={{ minHeight: "100vh", background: BG_DARK, color: "#e8f5ee", fontFamily: "'Segoe UI', sans-serif" }}>
       {/* Settings Header */}
       <div style={{
-        background: `linear-gradient(135deg, #0d3320 0%, #0a1f15 100%)`,
+        background: `linear-gradient(135deg, ${BG_GREEN} 0%, #0a2a4d 100%)`,
         padding: "16px 20px",
         borderBottom: `2px solid ${ACCENT}`,
         display: "flex", alignItems: "center", justifyContent: "space-between"
       }}>
         <div>
           <div style={{ fontFamily: "'Bebas Neue','Impact',sans-serif", fontSize: 22, letterSpacing: 4, color: "#fff" }}>MATCH SETTINGS</div>
-          <div style={{ color: ACCENT, fontSize: 11, letterSpacing: 3 }}>BENTLEIGH GREENS</div>
+          <div style={{ color: ACCENT, fontSize: 11, letterSpacing: 3 }}>DANDENONG CITY</div>
         </div>
         <button onClick={onClose} style={{
-          background: "#1a3a26", color: "#aaa", border: `1px solid ${BORDER}`,
+          background: "#16365c", color: "#aaa", border: `1px solid ${BORDER}`,
           borderRadius: 7, padding: "7px 14px", fontWeight: 700, cursor: "pointer", fontSize: 13
         }}>✕ Close</button>
       </div>
@@ -299,17 +306,17 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
         {sectionHeader("⚙️ Match Info")}
         <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 8 }}>
           <div>
-            <label style={{ fontSize: 11, color: "#7ab890", letterSpacing: 1, display: "block", marginBottom: 4 }}>OUR TEAM NAME</label>
-            <input value={localHome} onChange={e => setLocalHome(e.target.value)} style={inputSt} placeholder="Bentleigh Greens" />
+            <label style={{ fontSize: 11, color: "#7a9fc8", letterSpacing: 1, display: "block", marginBottom: 4 }}>OUR TEAM NAME</label>
+            <input value={localHome} onChange={e => setLocalHome(e.target.value)} style={inputSt} placeholder="Dandenong City" />
           </div>
           <div>
-            <label style={{ fontSize: 11, color: "#7ab890", letterSpacing: 1, display: "block", marginBottom: 4 }}>OUR FORMATION</label>
+            <label style={{ fontSize: 11, color: "#7a9fc8", letterSpacing: 1, display: "block", marginBottom: 4 }}>OUR FORMATION</label>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {FORMATIONS.map(f => (
                 <button key={f} onClick={() => setLocalHomeFormation(f)} style={{
                   padding: "6px 12px", borderRadius: 6, fontWeight: 700, fontSize: 13, cursor: "pointer",
                   border: `2px solid ${localHomeFormation === f ? ACCENT : BORDER}`,
-                  background: localHomeFormation === f ? "#0e3a20" : "#0a1a0f",
+                  background: localHomeFormation === f ? "#103a66" : "#0a1524",
                   color: localHomeFormation === f ? ACCENT : "#555",
                   transition: "all 0.15s"
                 }}>{f}</button>
@@ -317,21 +324,21 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
             </div>
           </div>
           <div>
-            <label style={{ fontSize: 11, color: "#7ab890", letterSpacing: 1, display: "block", marginBottom: 4 }}>OPPOSITION TEAM</label>
+            <label style={{ fontSize: 11, color: "#7a9fc8", letterSpacing: 1, display: "block", marginBottom: 4 }}>OPPOSITION TEAM</label>
             <select value={localAway} onChange={e => setLocalAway(e.target.value)} style={{ ...selectSt }}>
               {OPPOSITION_TEAMS.map(t => (
-                <option key={t} value={t} style={{ background: "#0a1a0f" }}>{t || "— Select Opposition —"}</option>
+                <option key={t} value={t} style={{ background: "#0a1524" }}>{t || "— Select Opposition —"}</option>
               ))}
             </select>
           </div>
           <div>
-            <label style={{ fontSize: 11, color: "#7ab890", letterSpacing: 1, display: "block", marginBottom: 4 }}>OPPOSITION FORMATION</label>
+            <label style={{ fontSize: 11, color: "#7a9fc8", letterSpacing: 1, display: "block", marginBottom: 4 }}>OPPOSITION FORMATION</label>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
               {FORMATIONS.map(f => (
                 <button key={f} onClick={() => setLocalAwayFormation(f)} style={{
                   padding: "6px 12px", borderRadius: 6, fontWeight: 700, fontSize: 13, cursor: "pointer",
                   border: `2px solid ${localAwayFormation === f ? GOLD : BORDER}`,
-                  background: localAwayFormation === f ? "#2a1f00" : "#0a1a0f",
+                  background: localAwayFormation === f ? "#2a1f00" : "#0a1524",
                   color: localAwayFormation === f ? GOLD : "#555",
                   transition: "all 0.15s"
                 }}>{f}</button>
@@ -339,17 +346,17 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
             </div>
           </div>
           <div>
-            <label style={{ fontSize: 11, color: "#7ab890", letterSpacing: 1, display: "block", marginBottom: 8 }}>VENUE</label>
+            <label style={{ fontSize: 11, color: "#7a9fc8", letterSpacing: 1, display: "block", marginBottom: 8 }}>VENUE</label>
             <div style={{ display: "flex", gap: 10 }}>
               {[true, false].map(isHome => (
                 <button key={String(isHome)} onClick={() => setLocalIsHome(isHome)} style={{
                   flex: 1, padding: "10px 0", borderRadius: 8, fontWeight: 700, fontSize: 14, cursor: "pointer",
                   border: `2px solid ${localIsHome === isHome ? ACCENT : BORDER}`,
-                  background: localIsHome === isHome ? "#0e3a20" : "#0a1a0f",
+                  background: localIsHome === isHome ? "#103a66" : "#0a1524",
                   color: localIsHome === isHome ? ACCENT : "#666",
                   transition: "all 0.15s"
                 }}>
-                  {isHome ? "🏠 Home" : "✈️ Away"}
+                  {isHome ? "🏠 Home" : "🚌 Away"}
                 </button>
               ))}
             </div>
@@ -382,7 +389,7 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
   );
 }
 
-function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, awayFormation, isHomeGame, homeTeam, awayTeam, subs, shotMap, onClose }) {
+function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, awayFormation, isHomeGame, homeTeam, awayTeam, subs, shotMap, entry18Log, onClose }) {
   const starters = homePlayers.slice(0, 11);
   const bench    = homePlayers.slice(11, 17);
 
@@ -427,13 +434,13 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
 
       {/* Header */}
       <div className="no-print" style={{
-        background: `linear-gradient(135deg, ${BG_GREEN} 0%, #0d3320 100%)`,
+        background: `linear-gradient(135deg, ${BG_GREEN} 0%, #0a2a4d 100%)`,
         padding: "14px 20px", borderBottom: `2px solid ${ACCENT}`,
         display: "flex", alignItems: "center", justifyContent: "space-between"
       }}>
         <div>
           <div style={{ fontFamily: "'Impact',sans-serif", fontSize: 20, letterSpacing: 4, color: "#fff" }}>MATCH REPORT</div>
-          <div style={{ color: ACCENT, fontSize: 11, letterSpacing: 3 }}>BENTLEIGH GREENS FC</div>
+          <div style={{ color: ACCENT, fontSize: 11, letterSpacing: 3 }}>DANDENONG CITY SC</div>
         </div>
         <div style={{ display: "flex", gap: 8 }}>
           <button onClick={handlePrint} style={{
@@ -441,7 +448,7 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
             borderRadius: 7, padding: "7px 16px", fontWeight: 700, cursor: "pointer", fontSize: 13
           }}>⬇ Save / Print PDF</button>
           <button onClick={onClose} style={{
-            background: "#1a3a26", color: "#aaa", border: `1px solid ${BORDER}`,
+            background: "#16365c", color: "#aaa", border: `1px solid ${BORDER}`,
             borderRadius: 7, padding: "7px 14px", fontWeight: 700, cursor: "pointer", fontSize: 13
           }}>✕ Close</button>
         </div>
@@ -472,9 +479,9 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
           </div>
         </div>
 
-        {/* BENTLEIGH TEAM TOTALS */}
+        {/* HOME TEAM TOTALS */}
         <div className="print-section" style={{ background: CARD_BG, borderRadius: 10, padding: "12px 14px", marginBottom: 14, border: `1px solid ${BORDER}` }}>
-          {sectionHeader(`🟢 ${homeTeamName} — Team Totals`)}
+          {sectionHeader(`🔵 ${homeTeamName} — Team Totals`)}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {[
               { label: "Goals Scored",  value: homeGoals },
@@ -492,10 +499,10 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
               { label: "Subs",           value: homeTeam.subs },
             ].map(s => (
               <div key={s.label} style={{
-                textAlign: "center", background: "#0e2218", borderRadius: 8,
+                textAlign: "center", background: "#102640", borderRadius: 8,
                 padding: "8px 12px", minWidth: 70, flex: 1
               }}>
-                <div style={{ fontSize: 10, color: "#7ab890", letterSpacing: 1, marginBottom: 4 }}>{s.label.toUpperCase()}</div>
+                <div style={{ fontSize: 10, color: "#7a9fc8", letterSpacing: 1, marginBottom: 4 }}>{s.label.toUpperCase()}</div>
                 <div style={{ fontSize: 20, fontWeight: 700, color: "#fff" }}>{s.value}</div>
               </div>
             ))}
@@ -508,7 +515,7 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
               <thead>
-                <tr style={{ color: "#7ab890", fontSize: 10 }}>
+                <tr style={{ color: "#7a9fc8", fontSize: 10 }}>
                   {["#", "Name", "⚽", "Ast", "Shots", "Foul", "🟨", "🟥", "Offside"].map(h => (
                     <th key={h} style={{ padding: "4px 5px", fontWeight: 600, letterSpacing: 1, textAlign: h === "Name" ? "left" : "center" }}>{h}</th>
                   ))}
@@ -516,7 +523,7 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
               </thead>
               <tbody>
                 {starters.map((p, i) => (
-                  <tr key={p.id} style={{ borderTop: `1px solid ${BORDER}`, background: i % 2 === 0 ? "transparent" : "#0e2218" }}>
+                  <tr key={p.id} style={{ borderTop: `1px solid ${BORDER}`, background: i % 2 === 0 ? "transparent" : "#102640" }}>
                     <td style={{ padding: "5px 4px", textAlign: "center", color: p.role === "gk" ? GOLD : ACCENT, fontWeight: 700 }}>{p.number}</td>
                     <td style={{ padding: "5px 4px", textAlign: "left", color: p.role === "gk" ? GOLD : "#e8f5ee", fontWeight: p.role === "gk" ? 700 : 400 }}>{p.name || (p.role === "gk" ? "GK" : `Player ${p.number}`)}</td>
                     <td style={{ padding: "5px 4px", textAlign: "center", color: ACCENT, fontWeight: p.goals > 0 ? 700 : 400 }}>{p.goals}</td>
@@ -540,7 +547,7 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
                 <thead>
-                  <tr style={{ color: "#7ab890", fontSize: 10 }}>
+                  <tr style={{ color: "#7a9fc8", fontSize: 10 }}>
                     {["#", "Name", "⚽", "Ast", "Shots", "Foul", "🟨", "🟥", "Offside"].map(h => (
                       <th key={h} style={{ padding: "4px 5px", fontWeight: 600, letterSpacing: 1, textAlign: h === "Name" ? "left" : "center" }}>{h}</th>
                     ))}
@@ -548,7 +555,7 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
                 </thead>
                 <tbody>
                   {bench.filter(p => p.goals + p.assists + p.shots + p.offtarget + p.fouls + p.yellow + p.red + p.offsides > 0).map((p, i) => (
-                    <tr key={p.id} style={{ borderTop: `1px solid ${BORDER}`, background: i % 2 === 0 ? "transparent" : "#0e2218" }}>
+                    <tr key={p.id} style={{ borderTop: `1px solid ${BORDER}`, background: i % 2 === 0 ? "transparent" : "#102640" }}>
                       <td style={{ padding: "5px 4px", textAlign: "center", color: p.role === "gk" ? GOLD : ACCENT, fontWeight: 700 }}>{p.number}</td>
                       <td style={{ padding: "5px 4px", textAlign: "left", color: "#e8f5ee" }}>{p.name || `Sub ${i + 1}`}</td>
                       <td style={{ padding: "5px 4px", textAlign: "center", color: ACCENT, fontWeight: p.goals > 0 ? 700 : 400 }}>{p.goals}</td>
@@ -574,7 +581,7 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
             : subs.map(s => (
               <div key={s.id} style={{
                 display: "flex", alignItems: "center", gap: 10,
-                background: "#0e2218", borderRadius: 6, padding: "6px 12px", marginBottom: 5, fontSize: 13
+                background: "#102640", borderRadius: 6, padding: "6px 12px", marginBottom: 5, fontSize: 13
               }}>
                 <span style={{ color: GOLD, fontWeight: 700, minWidth: 36 }}>{s.minute ? `${s.minute}'` : "—"}</span>
                 <span style={{ color: "#c0392b" }}>↓ {s.out || "?"}</span>
@@ -601,7 +608,7 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
                 {/* Diagram */}
                 <div style={{
                   position: "relative", width: "100%", height: 240,
-                  background: "linear-gradient(#0e2a1a, #0a1f13)", borderRadius: 8,
+                  background: "linear-gradient(#0f2744, #0a1829)", borderRadius: 8,
                   border: `1px solid ${BORDER}`, overflow: "hidden"
                 }}>
                   <div style={{ position: "absolute", top: 4, left: 0, right: 0, textAlign: "center", fontSize: 9, color: "#556", letterSpacing: 1 }}>OFF TARGET AREA</div>
@@ -617,11 +624,11 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
                       left: `calc(${sh.x}% - 5px)`, top: `calc(${sh.y}% - 5px)`,
                       width: 10, height: 10, borderRadius: "50%",
                       background: sh.outcome === "goal" ? ACCENT : sh.outcome === "on" ? "#5dade2" : "#8e99a4",
-                      border: "1.5px solid #0a1f13", boxShadow: "0 0 3px rgba(0,0,0,0.6)"
+                      border: "1.5px solid #0a1829", boxShadow: "0 0 3px rgba(0,0,0,0.6)"
                     }} />
                   ))}
                 </div>
-                <div style={{ textAlign: "center", fontSize: 11, color: "#7ab890", marginTop: 8 }}>
+                <div style={{ textAlign: "center", fontSize: 11, color: "#7a9fc8", marginTop: 8 }}>
                   {shotMap.length} shot{shotMap.length !== 1 ? "s" : ""} plotted
                 </div>
               </>
@@ -629,8 +636,51 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
           }
         </div>
 
+        {/* ENTRY 18 YD BREAKDOWN (our team) */}
+        {entry18Log && entry18Log.length > 0 && (
+          <div className="print-section" style={{ background: CARD_BG, borderRadius: 10, padding: "12px 14px", marginBottom: 14, border: `1px solid ${BORDER}` }}>
+            {sectionHeader(`⬛ Entry 18 Yd — ${homeTeamName}`)}
+            {(() => {
+              const byType = { Pass: 0, Cross: 0, Run: 0 };
+              const byPlayer = {};
+              entry18Log.forEach(e => {
+                if (byType[e.type] !== undefined) byType[e.type]++;
+                if (!byPlayer[e.playerName]) byPlayer[e.playerName] = { Pass: 0, Cross: 0, Run: 0, total: 0 };
+                byPlayer[e.playerName][e.type]++;
+                byPlayer[e.playerName].total++;
+              });
+              const players = Object.entries(byPlayer).sort((a, b) => b[1].total - a[1].total);
+              return (
+                <>
+                  <div style={{ display: "flex", justifyContent: "space-around", marginBottom: 10 }}>
+                    {["Pass", "Cross", "Run"].map(t => (
+                      <div key={t} style={{ textAlign: "center" }}>
+                        <div style={{ fontSize: 20, fontWeight: 700, color: "#fff" }}>{byType[t]}</div>
+                        <div style={{ fontSize: 10, color: "#7a9fc8", letterSpacing: 1, textTransform: "uppercase" }}>{t}</div>
+                      </div>
+                    ))}
+                    <div style={{ textAlign: "center" }}>
+                      <div style={{ fontSize: 20, fontWeight: 700, color: ACCENT }}>{entry18Log.length}</div>
+                      <div style={{ fontSize: 10, color: "#7a9fc8", letterSpacing: 1, textTransform: "uppercase" }}>Total</div>
+                    </div>
+                  </div>
+                  {players.map(([name, c], i) => (
+                    <div key={name} style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
+                      padding: "6px 8px", background: i % 2 === 0 ? "#102640" : "transparent", borderRadius: 5 }}>
+                      <span style={{ fontSize: 13, color: "#e8f5ee" }}>{name}</span>
+                      <span style={{ fontSize: 12, color: "#7a9fc8" }}>
+                        {c.total} <span style={{ color: "#556" }}>({c.Pass}P · {c.Cross}C · {c.Run}R)</span>
+                      </span>
+                    </div>
+                  ))}
+                </>
+              );
+            })()}
+          </div>
+        )}
+
         {/* AWAY TEAM STATS */}
-        <div className="print-section" style={{ background: "#1a1a0d", borderRadius: 10, padding: "12px 14px", marginBottom: 14, border: "1px solid #3a3a1a" }}>
+        <div className="print-section" style={{ background: "#141c26", borderRadius: 10, padding: "12px 14px", marginBottom: 14, border: "1px solid #2a3a4e" }}>
           {sectionHeader(`${awayTeamName} — Team Stats`)}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {[
@@ -649,7 +699,7 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
               { label: "Subs",           value: awayTeam.subs },
             ].map(s => (
               <div key={s.label} style={{
-                textAlign: "center", background: "#111100", borderRadius: 8,
+                textAlign: "center", background: "#0e1620", borderRadius: 8,
                 padding: "8px 12px", minWidth: 65, flex: 1
               }}>
                 <div style={{ fontSize: 10, color: "#888", letterSpacing: 1, marginBottom: 4 }}>{s.label.toUpperCase()}</div>
@@ -659,8 +709,8 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
           </div>
         </div>
 
-        <div style={{ textAlign: "center", marginTop: 8, marginBottom: 20, color: "#2a5a35", fontSize: 11, letterSpacing: 2 }}>
-          BENTLEIGH GREENS FC · GAME DAY
+        <div style={{ textAlign: "center", marginTop: 8, marginBottom: 20, color: "#2f567e", fontSize: 11, letterSpacing: 2 }}>
+          DANDENONG CITY SC · GAME DAY
         </div>
       </div>
     </div>
@@ -688,7 +738,7 @@ function HalfTimeReportOverlay({ homeTeamName, awayTeamName, isHomeGame, homeGoa
   const StatRow = ({ label, home, away }) => (
     <div style={{ display: "flex", alignItems: "center", padding: "6px 0", borderBottom: `1px solid ${BORDER}` }}>
       <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{home}</div>
-      <div style={{ width: 90, textAlign: "center", fontSize: 10, color: "#7ab890", letterSpacing: 1 }}>{label.toUpperCase()}</div>
+      <div style={{ width: 90, textAlign: "center", fontSize: 10, color: "#7a9fc8", letterSpacing: 1 }}>{label.toUpperCase()}</div>
       <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{away}</div>
     </div>
   );
@@ -730,7 +780,7 @@ function HalfTimeReportOverlay({ homeTeamName, awayTeamName, isHomeGame, homeGoa
         </div>
 
         {/* Team totals comparison */}
-        <div style={{ background: "#0e2218", borderRadius: 8, padding: "4px 10px" }}>
+        <div style={{ background: "#102640", borderRadius: 8, padding: "4px 10px" }}>
           <StatRow label="Shots" home={`${homeShotsTotal} (${homeShotsOn})`} away={`${awayTeam.shotsOn + awayTeam.shotsOff} (${awayTeam.shotsOn})`} />
           <StatRow label="In Box" home={homeInsideBox} away={awayTeam.insideBox} />
           <StatRow label="Out Box" home={homeOutsideBox} away={awayTeam.outsideBox} />
@@ -742,7 +792,7 @@ function HalfTimeReportOverlay({ homeTeamName, awayTeamName, isHomeGame, homeGoa
           <StatRow label="Red" home={homeRed} away={awayTeam.red} />
           <div style={{ display: "flex", alignItems: "center", padding: "6px 0" }}>
             <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{homeOffsides}</div>
-            <div style={{ width: 90, textAlign: "center", fontSize: 10, color: "#7ab890", letterSpacing: 1 }}>OFFSIDES</div>
+            <div style={{ width: 90, textAlign: "center", fontSize: 10, color: "#7a9fc8", letterSpacing: 1 }}>OFFSIDES</div>
             <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{awayTeam.offsides}</div>
           </div>
         </div>
@@ -778,7 +828,7 @@ const HOME_STATS = [
   { key: "offsides",  label: "🚩 Offside" },
   { key: "corners",   label: "📐 Corner", team: true },
   { key: "penalties", label: "🎯 Penalty", team: true },
-  { key: "entry18",   label: "⬛ Entry 18 Yd", team: true },
+  { key: "entry18",   label: "⬛ Entry 18 Yd", entry18Flow: true },
 ];
 
 const AWAY_STATS = [
@@ -811,11 +861,13 @@ function App() {
   const [shotDetail, setShotDetail] = useState(null); // { onTarget: bool|null, insideBox: bool|null, goal: bool }
   const [shotMap, setShotMap] = useState([]); // [{ x, y, outcome, playerId, playerName }]
   const [pendingShot, setPendingShot] = useState(null); // { playerId, playerName, detail } awaiting goal-map tap
+  const [entry18Type, setEntry18Type] = useState(null); // "Pass" | "Cross" | "Run"
+  const [entry18Log, setEntry18Log] = useState([]); // [{ type, playerId, playerName }] — our team only
   const [half, setHalf] = useState("pre"); // "pre" | "h1running" | "h1ended" | "h2running" | "full_time"
-  const [homeTeamName, setHomeTeamName] = useState("Bentleigh Greens");
+  const [homeTeamName, setHomeTeamName] = useState("Dandenong City");
   const [awayTeamName, setAwayTeamName] = useState("Away Team");
   const [isHomeGame, setIsHomeGame] = useState(true);
-  const [homeFormation, setHomeFormation] = useState("4-3-3");
+  const [homeFormation, setHomeFormation] = useState("4-2-3-1");
   const [awayFormation, setAwayFormation] = useState("4-3-3");
   const [history, setHistory] = useState([]);
   const [page, setPage] = useState("match"); // "match" | "settings" | "report"
@@ -894,14 +946,14 @@ function App() {
       const next = { ...prev };
       if (detail.onTarget) next.shotsOn = prev.shotsOn + 1;
       else next.shotsOff = prev.shotsOff + 1;
-      if (detail.insideBox) next.insideBox = prev.insideBox + 1;
+      if (detail.insideBox) { next.insideBox = prev.insideBox + 1; next.entry18 = prev.entry18 + 1; }
       else next.outsideBox = prev.outsideBox + 1;
       if (detail.goal && detail.onTarget) next.goals = prev.goals + 1;
       return next;
     });
   };
 
-  // Apply a completed shot for a Bentleigh player
+  // Apply a completed shot for a home-team player
   const applyHomeShot = (playerId, detail) => {
     if (statsLocked) return;
     snapshot();
@@ -913,11 +965,12 @@ function App() {
       if (detail.goal && detail.onTarget) updated.goals = p.goals + 1;
       return updated;
     }));
-    // Box counts are team-level
+    // Box counts are team-level; inside-box shots also count as an Entry 18 Yd
     setHomeTeam(prev => ({
       ...prev,
       insideBox: detail.insideBox ? prev.insideBox + 1 : prev.insideBox,
       outsideBox: !detail.insideBox ? prev.outsideBox + 1 : prev.outsideBox,
+      entry18: detail.insideBox ? prev.entry18 + 1 : prev.entry18,
     }));
   };
 
@@ -926,6 +979,8 @@ function App() {
     if (!subForm.out && !subForm.in) return;
     const subEntry = { ...subForm, id: Date.now() };
     setSubs(prev => [...prev, subEntry]);
+    // Count this as a substitution in the home team stat
+    setHomeTeam(prev => ({ ...prev, subs: prev.subs + 1 }));
     // Update who is on the pitch
     const playerOff = homePlayers.find(p => (p.name || `Player ${p.number}`) === subForm.out);
     const playerOn  = homePlayers.find(p => (p.name || (p.role === "gk" ? "GK" : `Sub ${p.number}`)) === subForm.in
@@ -943,6 +998,8 @@ function App() {
   const removeSub = (id) => {
     const sub = subs.find(s => s.id === id);
     setSubs(prev => prev.filter(s => s.id !== id));
+    // Reverse the substitution count
+    setHomeTeam(prev => ({ ...prev, subs: Math.max(0, prev.subs - 1) }));
     // Reverse the pitch change
     if (sub) {
       const playerOff = homePlayers.find(p => (p.name || `Player ${p.number}`) === sub.out);
@@ -977,7 +1034,7 @@ function App() {
   );
 
   const inputStyle = {
-    background: "#0a1a0f", color: "#fff", border: `1px solid ${BORDER}`,
+    background: "#0a1524", color: "#fff", border: `1px solid ${BORDER}`,
     borderRadius: 6, padding: "6px 10px", fontSize: 13, width: 110, outline: "none"
   };
 
@@ -1014,6 +1071,7 @@ function App() {
         awayTeam={awayTeam}
         subs={subs}
         shotMap={shotMap}
+        entry18Log={entry18Log}
         onClose={() => setPage("match")}
       />
     );
@@ -1031,7 +1089,7 @@ function App() {
       {showResetConfirm && (
         <ConfirmDialog
           message="This will reset the match timer to 00:00."
-          onConfirm={() => { setTimerRunning(false); setElapsed(0); setHalf("pre"); setShowResetConfirm(false); setSubs([]); setShotMap([]); setOnPitchIds(new Set(homePlayers.slice(0, 11).map(p => p.id))); }}
+          onConfirm={() => { setTimerRunning(false); setElapsed(0); setHalf("pre"); setShowResetConfirm(false); setSubs([]); setShotMap([]); setEntry18Log([]); setOnPitchIds(new Set(homePlayers.slice(0, 11).map(p => p.id))); }}
           onCancel={() => setShowResetConfirm(false)}
         />
       )}
@@ -1094,11 +1152,11 @@ function App() {
                 <div style={{ textAlign: "center", fontFamily: "'Impact',sans-serif", color: ACCENT, fontSize: 20, letterSpacing: 3, marginBottom: 16 }}>SELECT TEAM</div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <button onClick={() => { setEventTeam("home"); setEventStep("stat"); }} style={{
-                    background: "#0e3a20", color: ACCENT, border: `2px solid ${ACCENT}`,
+                    background: "#103a66", color: ACCENT, border: `2px solid ${ACCENT}`,
                     borderRadius: 8, padding: "12px 0", fontWeight: 700, fontSize: 15, cursor: "pointer"
-                  }}>🟢 {homeTeamName}</button>
+                  }}>🔵 {homeTeamName}</button>
                   <button onClick={() => { setEventTeam("away"); setEventStep("stat"); }} style={{
-                    background: "#1a1a0d", color: "#fff", border: `2px solid #555`,
+                    background: "#141c26", color: "#fff", border: `2px solid #555`,
                     borderRadius: 8, padding: "12px 0", fontWeight: 700, fontSize: 15, cursor: "pointer"
                   }}>⚪ {awayTeamName}</button>
                   <button onClick={() => { setEventStep(null); setEventTeam(null); setEventStat(null); }} style={{
@@ -1114,7 +1172,7 @@ function App() {
               <>
                 <div style={{ textAlign: "center", fontFamily: "'Impact',sans-serif", color: ACCENT, fontSize: 20, letterSpacing: 3, marginBottom: 4 }}>SELECT STAT</div>
                 <div style={{ textAlign: "center", color: "#888", fontSize: 12, marginBottom: 14 }}>
-                  {eventTeam === "home" ? `🟢 ${homeTeamName}` : `⚪ ${awayTeamName}`}
+                  {eventTeam === "home" ? `🔵 ${homeTeamName}` : `⚪ ${awayTeamName}`}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                   {(eventTeam === "home" ? HOME_STATS : AWAY_STATS).map(s => (
@@ -1123,6 +1181,11 @@ function App() {
                         // Start the shot detail flow (both teams)
                         setShotDetail({ onTarget: null, insideBox: null, goal: false });
                         setEventStep("shot");
+                      } else if (s.entry18Flow) {
+                        // Our Entry 18 Yd — pick type, then player
+                        setEntry18Type(null);
+                        setEventStat("entry18");
+                        setEventStep("entry18type");
                       } else if (eventTeam === "away") {
                         incAway(s.key);
                         setEventStep(null); setEventTeam(null); setEventStat(null);
@@ -1135,10 +1198,23 @@ function App() {
                         setEventStep("player");
                       }
                     }} style={{
-                      background: "#0e2218", color: "#e8f5ee", border: `1px solid ${BORDER}`,
+                      background: "#102640", color: "#e8f5ee", border: `1px solid ${BORDER}`,
                       borderRadius: 7, padding: "10px 14px", fontWeight: 600, fontSize: 14,
                       cursor: "pointer", textAlign: "left"
-                    }}>{s.label}</button>
+                    }}>
+                      {s.key === "offsides" ? (
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                          <svg viewBox="0 0 24 24" width="18" height="18">
+                            <line x1="4" y1="2" x2="4" y2="22" stroke="#e8f5ee" strokeWidth="1.8" strokeLinecap="round"/>
+                            <rect x="4" y="2" width="5" height="5" fill="#f0c040"/>
+                            <rect x="9" y="2" width="5" height="5" fill="#c0392b"/>
+                            <rect x="4" y="7" width="5" height="5" fill="#c0392b"/>
+                            <rect x="9" y="7" width="5" height="5" fill="#f0c040"/>
+                          </svg>
+                          Offside
+                        </span>
+                      ) : s.label}
+                    </button>
                   ))}
                   <button onClick={() => { setEventStep("team"); setEventStat(null); }} style={{
                     background: "#1a1a1a", color: "#666", border: "1px solid #333",
@@ -1148,12 +1224,69 @@ function App() {
               </>
             )}
 
+            {/* STEP 2c — entry 18 type (our team) */}
+            {eventStep === "entry18type" && (
+              <>
+                <div style={{ textAlign: "center", fontFamily: "'Impact',sans-serif", color: ACCENT, fontSize: 20, letterSpacing: 3, marginBottom: 4 }}>ENTRY 18 YD</div>
+                <div style={{ textAlign: "center", color: "#888", fontSize: 12, marginBottom: 14 }}>How did it come in?</div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  {["Pass", "Cross", "Run"].map(t => (
+                    <button key={t} onClick={() => { setEntry18Type(t); setEventStep("player"); }} style={{
+                      background: "#102640", color: "#e8f5ee", border: `1px solid ${BORDER}`,
+                      borderRadius: 7, padding: "12px 14px", fontWeight: 700, fontSize: 15,
+                      cursor: "pointer", textAlign: "left"
+                    }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+                        {t === "Pass" ? (
+                          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="#e8f5ee" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                        ) : t === "Cross" ? (
+                          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 18 Q12 -3 22 18" fill="none" stroke="#e8f5ee" strokeWidth="2.2" strokeLinecap="round"/><path d="M18 17.5 L22 18.5 L22.3 14" fill="none" stroke="#e8f5ee" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                        ) : (
+                          <span style={{ fontSize: 18 }}>🏃</span>
+                        )}
+                        {t}
+                      </span>
+                    </button>
+                  ))}
+                  <button onClick={() => { setEventStep("stat"); setEventStat(null); setEntry18Type(null); }} style={{
+                    background: "#1a1a1a", color: "#666", border: "1px solid #333",
+                    borderRadius: 8, padding: "8px 0", fontWeight: 700, fontSize: 13, cursor: "pointer", marginTop: 4
+                  }}>← Back</button>
+                </div>
+              </>
+            )}
+
+            {/* STEP 2d — entry 18: was a shot taken? */}
+            {eventStep === "entry18shot" && (
+              <>
+                <div style={{ textAlign: "center", fontFamily: "'Impact',sans-serif", color: ACCENT, fontSize: 20, letterSpacing: 3, marginBottom: 4 }}>SHOT TAKEN?</div>
+                <div style={{ textAlign: "center", color: "#888", fontSize: 12, marginBottom: 14 }}>Did a shot follow this entry?</div>
+                <div style={{ display: "flex", gap: 10 }}>
+                  <button onClick={() => {
+                    // Yes — open the shot flow
+                    setShotDetail({ onTarget: null, insideBox: null, goal: false });
+                    setEventStep("shot");
+                  }} style={{
+                    flex: 1, padding: "14px 0", borderRadius: 8, fontWeight: 700, fontSize: 15, cursor: "pointer",
+                    border: `2px solid ${ACCENT}`, background: "#103a66", color: ACCENT
+                  }}>Yes</button>
+                  <button onClick={() => {
+                    // No — entry already recorded, return to match
+                    setEventStep(null); setEventTeam(null); setEventStat(null); setEntry18Type(null); setShotDetail(null);
+                  }} style={{
+                    flex: 1, padding: "14px 0", borderRadius: 8, fontWeight: 700, fontSize: 15, cursor: "pointer",
+                    border: "1px solid #333", background: "#1a1a1a", color: "#888"
+                  }}>No</button>
+                </div>
+              </>
+            )}
+
             {/* STEP 2b — shot detail */}
             {eventStep === "shot" && shotDetail && (
               <>
                 <div style={{ textAlign: "center", fontFamily: "'Impact',sans-serif", color: ACCENT, fontSize: 20, letterSpacing: 3, marginBottom: 4 }}>SHOT DETAIL</div>
                 <div style={{ textAlign: "center", color: "#888", fontSize: 12, marginBottom: 14 }}>
-                  {eventTeam === "home" ? `🟢 ${homeTeamName}` : `⚪ ${awayTeamName}`}
+                  {eventTeam === "home" ? `🔵 ${homeTeamName}` : `⚪ ${awayTeamName}`}
                 </div>
 
                 {/* Row 1: On / Off target */}
@@ -1164,7 +1297,7 @@ function App() {
                     }))} style={{
                       flex: 1, padding: "12px 0", borderRadius: 8, fontWeight: 700, fontSize: 14, cursor: "pointer",
                       border: `2px solid ${shotDetail.onTarget === o.val ? ACCENT : BORDER}`,
-                      background: shotDetail.onTarget === o.val ? "#0e3a20" : "#0a1a0f",
+                      background: shotDetail.onTarget === o.val ? "#103a66" : "#0a1524",
                       color: shotDetail.onTarget === o.val ? ACCENT : "#888"
                     }}>{o.label}</button>
                   ))}
@@ -1176,7 +1309,7 @@ function App() {
                     <button key={o.label} onClick={() => setShotDetail(d => ({ ...d, insideBox: o.val }))} style={{
                       flex: 1, padding: "12px 0", borderRadius: 8, fontWeight: 700, fontSize: 13, cursor: "pointer",
                       border: `2px solid ${shotDetail.insideBox === o.val ? "#5dade2" : BORDER}`,
-                      background: shotDetail.insideBox === o.val ? "#0e2a3a" : "#0a1a0f",
+                      background: shotDetail.insideBox === o.val ? "#0e2a3a" : "#0a1524",
                       color: shotDetail.insideBox === o.val ? "#5dade2" : "#888"
                     }}>{o.label}</button>
                   ))}
@@ -1192,7 +1325,7 @@ function App() {
                     cursor: shotDetail.onTarget ? "pointer" : "default",
                     opacity: shotDetail.onTarget ? 1 : 0.25,
                     border: `2px solid ${shotDetail.goal ? ACCENT : BORDER}`,
-                    background: shotDetail.goal ? ACCENT : "#0a1a0f",
+                    background: shotDetail.goal ? ACCENT : "#0a1524",
                     color: shotDetail.goal ? "#0d1f15" : "#888"
                   }}>⚽ GOAL</button>
 
@@ -1230,10 +1363,12 @@ function App() {
                 <div style={{ textAlign: "center", color: "#888", fontSize: 12, marginBottom: 14 }}>
                   {eventStat === "shot"
                     ? `🦶 Shot — ${shotDetail?.onTarget ? "On" : "Off"} / ${shotDetail?.insideBox ? "In Box" : "Out Box"}${shotDetail?.goal ? " / GOAL" : ""}`
+                    : eventStat === "entry18"
+                    ? `⬛ Entry 18 Yd — ${entry18Type}`
                     : HOME_STATS.find(s => s.key === eventStat)?.label}
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: 6, maxHeight: 320, overflowY: "auto" }}>
-                  {homePlayers.filter(p => onPitchIds.has(p.id)).map(p => (
+                  {homePlayers.filter(p => onPitchIds.has(p.id) && (eventStat !== "entry18" || p.role !== "gk")).map(p => (
                     <button key={p.id} onClick={() => {
                       if (eventStat === "shot" && shotDetail) {
                         applyHomeShot(p.id, shotDetail);
@@ -1247,12 +1382,21 @@ function App() {
                           outcome
                         });
                         setEventStep("goalmap");
+                      } else if (eventStat === "entry18") {
+                        incHomeTeam("entry18");
+                        setEntry18Log(prev => [...prev, { type: entry18Type, playerId: p.id, playerName: p.name || `Player ${p.number}` }]);
+                        setEventStep("entry18shot");
+                      } else if (eventStat === "assists") {
+                        // Record the assist, then jump straight into the shot flow with Goal pre-selected
+                        incPlayer(p.id, "assists");
+                        setShotDetail({ onTarget: true, insideBox: null, goal: true });
+                        setEventStep("shot");
                       } else {
                         incPlayer(p.id, eventStat);
                         setEventStep(null); setEventTeam(null); setEventStat(null); setShotDetail(null);
                       }
                     }} style={{
-                      background: "#0e2218", color: p.role === "gk" ? GOLD : "#e8f5ee",
+                      background: "#102640", color: p.role === "gk" ? GOLD : "#e8f5ee",
                       border: `1px solid ${BORDER}`, borderRadius: 7,
                       padding: "9px 14px", fontWeight: p.role === "gk" ? 700 : 500,
                       fontSize: 14, cursor: "pointer", textAlign: "left"
@@ -1261,7 +1405,7 @@ function App() {
                       {p.name || (p.role === "gk" ? "GK" : `Player ${p.number}`)}
                     </button>
                   ))}
-                  <button onClick={() => { setEventStep(eventStat === "shot" ? "shot" : "stat"); }} style={{
+                  <button onClick={() => { setEventStep(eventStat === "shot" ? "shot" : eventStat === "entry18" ? "entry18type" : "stat"); }} style={{
                     background: "#1a1a1a", color: "#666", border: "1px solid #333",
                     borderRadius: 8, padding: "8px 0", fontWeight: 700, fontSize: 13, cursor: "pointer", marginTop: 4
                   }}>← Back</button>
@@ -1269,7 +1413,7 @@ function App() {
               </>
             )}
 
-            {/* STEP 4 — goal map (Bentleigh shots only) */}
+            {/* STEP 4 — goal map (home shots only) */}
             {eventStep === "goalmap" && pendingShot && (
               <>
                 <div style={{ textAlign: "center", fontFamily: "'Impact',sans-serif", color: ACCENT, fontSize: 20, letterSpacing: 3, marginBottom: 4 }}>SHOT LOCATION</div>
@@ -1298,7 +1442,7 @@ function App() {
                   }}
                   style={{
                     position: "relative", width: "100%", height: 200, cursor: "crosshair",
-                    background: "linear-gradient(#0e2a1a, #0a1f13)", borderRadius: 8,
+                    background: "linear-gradient(#0f2744, #0a1829)", borderRadius: 8,
                     border: `1px solid ${BORDER}`, overflow: "hidden"
                   }}
                 >
@@ -1312,7 +1456,7 @@ function App() {
                     {[20,40,60,80].map(gx => <line key={"v"+gx} x1={gx} y1="2" x2={gx} y2="54" stroke="rgba(255,255,255,0.15)" strokeWidth="0.5"/>)}
                     {[16,30,44].map(gy => <line key={"h"+gy} x1="2" y1={gy} x2="98" y2={gy} stroke="rgba(255,255,255,0.15)" strokeWidth="0.5"/>)}
                   </svg>
-                  <div style={{ position: "absolute", bottom: 4, left: 0, right: 0, textAlign: "center", fontSize: 9, color: "#7ab890", letterSpacing: 1 }}>▲ GOAL — tap inside frame or outside for off-target ▲</div>
+                  <div style={{ position: "absolute", bottom: 4, left: 0, right: 0, textAlign: "center", fontSize: 9, color: "#7a9fc8", letterSpacing: 1 }}>▲ GOAL — tap inside frame or outside for off-target ▲</div>
                 </div>
 
                 <button onClick={() => {
@@ -1330,21 +1474,21 @@ function App() {
 
       {/* TOP TITLE BAR */}
       <div style={{
-        background: `linear-gradient(135deg, ${BG_GREEN} 0%, #0d3320 100%)`,
+        background: `linear-gradient(135deg, ${BG_GREEN} 0%, #0a2a4d 100%)`,
         borderBottom: `2px solid ${ACCENT}`,
         padding: "14px 16px 10px",
       }}>
         {/* Title centred */}
         <div style={{ textAlign: "center", marginBottom: 12 }}>
           <div style={{ fontFamily: "'Bebas Neue','Impact',sans-serif", fontSize: 28, letterSpacing: 5, color: "#fff", lineHeight: 1 }}>
-            BENTLEIGH GREENS
+            DANDENONG CITY
           </div>
           <div style={{ color: ACCENT, fontSize: 11, letterSpacing: 4, marginTop: 2 }}>
             GAME DAY
           </div>
         </div>
 
-        {/* Score row — home game: Bentleigh left; away game: opposition left */}
+        {/* Score row — home game: home team left; away game: opposition left */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 16, marginBottom: 12 }}>
           {/* Left team */}
           <div style={{ textAlign: "center", minWidth: 100 }}>
@@ -1370,7 +1514,7 @@ function App() {
         {/* Timer + Settings row */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
           <button onClick={() => setPage("settings")} style={{
-            background: "#0e2a1a", color: ACCENT, border: `1px solid ${BORDER}`,
+            background: "#0f2744", color: ACCENT, border: `1px solid ${BORDER}`,
             borderRadius: 7, padding: "7px 14px", fontWeight: 700, cursor: "pointer", fontSize: 13
           }}>Settings</button>
 
@@ -1378,11 +1522,11 @@ function App() {
             <div style={{
               fontSize: 32, fontFamily: "monospace", fontWeight: 700,
               color: timerRunning ? ACCENT : GOLD,
-              background: "#0a1a0f", borderRadius: 8, padding: "3px 16px",
+              background: "#0a1524", borderRadius: 8, padding: "3px 16px",
               border: `2px solid ${timerRunning ? ACCENT : BORDER}`,
               letterSpacing: 2, minWidth: 100, textAlign: "center"
             }}>{formatTime(elapsed)}</div>
-            <div style={{ display: "flex", gap: 8 }}>
+            <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
               {/* Main half button */}
               {half === "pre" && (
                 <button onClick={() => { setTimerRunning(true); setHalf("h1running"); }} style={{
@@ -1402,7 +1546,7 @@ function App() {
               {half === "h1running" && (
                 <>
                   <button onClick={() => setTimerRunning(r => !r)} style={{
-                    background: "#1a3a26", color: "#aaa", border: "none", borderRadius: 6,
+                    background: "#16365c", color: "#aaa", border: "none", borderRadius: 6,
                     padding: "5px 12px", fontWeight: 700, cursor: "pointer", fontSize: 13
                   }}>{timerRunning ? "PAUSE" : "RESUME"}</button>
                   <button onClick={() => setShowEndHalfConfirm("h1")} style={{
@@ -1420,7 +1564,7 @@ function App() {
               {half === "h2running" && (
                 <>
                   <button onClick={() => setTimerRunning(r => !r)} style={{
-                    background: "#1a3a26", color: "#aaa", border: "none", borderRadius: 6,
+                    background: "#16365c", color: "#aaa", border: "none", borderRadius: 6,
                     padding: "5px 12px", fontWeight: 700, cursor: "pointer", fontSize: 13
                   }}>{timerRunning ? "PAUSE" : "RESUME"}</button>
                   <button onClick={() => setShowEndHalfConfirm("h2")} style={{
@@ -1432,7 +1576,7 @@ function App() {
               {/* Reset only shown when game is not finished */}
               {half !== "full_time" && (
                 <button onClick={() => setShowResetConfirm(true)} style={{
-                  background: "#1a3a26", color: "#aaa", border: "none", borderRadius: 6,
+                  background: "#16365c", color: "#aaa", border: "none", borderRadius: 6,
                   padding: "5px 12px", fontWeight: 700, cursor: "pointer", fontSize: 13
                 }}>RESET</button>
               )}
@@ -1440,7 +1584,7 @@ function App() {
           </div>
 
           <button onClick={undo} disabled={history.length === 0} style={{
-            background: "#0e2a1a", color: history.length === 0 ? "#3a5a3a" : ACCENT,
+            background: "#0f2744", color: history.length === 0 ? "#3a5a3a" : ACCENT,
             border: `1px solid ${BORDER}`,
             borderRadius: 7, padding: "7px 14px", fontWeight: 700,
             cursor: history.length === 0 ? "default" : "pointer", fontSize: 13,
@@ -1482,7 +1626,7 @@ function App() {
 
         {/* HOME TEAM SUMMARY */}
         <div style={{ background: CARD_BG, borderRadius: 10, padding: "12px 14px", marginBottom: 14, border: `1px solid ${BORDER}` }}>
-          {sectionHeader(`🟢 ${ourLabel} — Team Totals`)}
+          {sectionHeader(`🔵 ${ourLabel} — Team Totals`)}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             {/* Shots */}
             <div style={{ textAlign: "center", flex: 1 }}>
@@ -1593,7 +1737,7 @@ function App() {
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
               <thead>
-                <tr style={{ color: "#7ab890", fontSize: 10 }}>
+                <tr style={{ color: "#7a9fc8", fontSize: 10 }}>
                   <th style={th}>#</th>
                   <th style={{ ...th, textAlign: "left" }}>Name</th>
                   <th style={th}>On</th>
@@ -1610,7 +1754,7 @@ function App() {
                 {homePlayers.slice(0, 11).map((p, i) => (
                   <tr key={p.id} style={{
                     borderTop: `1px solid ${BORDER}`,
-                    background: i % 2 === 0 ? "transparent" : "#0e2218"
+                    background: i % 2 === 0 ? "transparent" : "#102640"
                   }}>
                     <td style={{ ...td, color: p.role === "gk" ? GOLD : ACCENT, fontWeight: 700 }}>{p.number}</td>
                     <td style={{ ...td, textAlign: "left", color: p.role === "gk" ? GOLD : "#e8f5ee", fontWeight: p.role === "gk" ? 700 : 400 }}>{p.name || (p.role === "gk" ? "GK" : `Player ${p.number}`)}</td>
@@ -1635,7 +1779,7 @@ function App() {
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12 }}>
               <thead>
-                <tr style={{ color: "#7ab890", fontSize: 10 }}>
+                <tr style={{ color: "#7a9fc8", fontSize: 10 }}>
                   <th style={th}>#</th>
                   <th style={{ ...th, textAlign: "left" }}>Name</th>
                   <th style={th}>On</th>
@@ -1652,7 +1796,7 @@ function App() {
                 {homePlayers.slice(11, 17).map((p, i) => (
                   <tr key={p.id} style={{
                     borderTop: `1px solid ${BORDER}`,
-                    background: i % 2 === 0 ? "transparent" : "#0e2218"
+                    background: i % 2 === 0 ? "transparent" : "#102640"
                   }}>
                     <td style={{ ...td, color: p.role === "gk" ? GOLD : ACCENT, fontWeight: 700 }}>{p.number}</td>
                     <td style={{ ...td, textAlign: "left", color: p.role === "gk" ? GOLD : "#e8f5ee", fontWeight: p.role === "gk" ? 700 : 400 }}>{p.name || (p.role === "gk" ? "GK" : `Sub ${i + 1}`)}</td>
@@ -1684,7 +1828,7 @@ function App() {
                 minute: f.minute || String(Math.floor(elapsed / 60))
               }))}
               style={{
-                background: "#0a1a0f", color: subForm.out ? "#c0392b" : "#555",
+                background: "#0a1524", color: subForm.out ? "#c0392b" : "#555",
                 border: `1px solid ${BORDER}`, borderRadius: 6,
                 padding: "6px 10px", fontSize: 13, flex: 1, minWidth: 110, outline: "none",
                 appearance: "none", WebkitAppearance: "none", cursor: "pointer"
@@ -1706,7 +1850,7 @@ function App() {
                 minute: f.minute || String(Math.floor(elapsed / 60))
               }))}
               style={{
-                background: "#0a1a0f", color: subForm.in ? ACCENT : "#555",
+                background: "#0a1524", color: subForm.in ? ACCENT : "#555",
                 border: `1px solid ${BORDER}`, borderRadius: 6,
                 padding: "6px 10px", fontSize: 13, flex: 1, minWidth: 110, outline: "none",
                 appearance: "none", WebkitAppearance: "none", cursor: "pointer"
@@ -1734,7 +1878,7 @@ function App() {
           {subs.map(s => (
             <div key={s.id} style={{
               display: "flex", alignItems: "center", gap: 8,
-              background: "#0e2218", borderRadius: 6, padding: "5px 10px", marginBottom: 5, fontSize: 13
+              background: "#102640", borderRadius: 6, padding: "5px 10px", marginBottom: 5, fontSize: 13
             }}>
               <span style={{ color: GOLD, fontWeight: 700, minWidth: 32 }}>{s.minute ? `${s.minute}'` : "—"}</span>
               <span style={{ color: "#c0392b" }}>↓ {s.out || "?"}</span>
@@ -1745,8 +1889,8 @@ function App() {
           ))}
         </div>
 
-        <div style={{ textAlign: "center", marginTop: 18, color: "#2a5a35", fontSize: 11, letterSpacing: 2 }}>
-          BENTLEIGH GREENS FC · GAME DAY
+        <div style={{ textAlign: "center", marginTop: 18, color: "#2f567e", fontSize: 11, letterSpacing: 2 }}>
+          DANDENONG CITY SC · GAME DAY
         </div>
       </div>
     </div>
@@ -1755,7 +1899,6 @@ function App() {
 
 const th = { padding: "4px 5px", fontWeight: 600, letterSpacing: 1, textTransform: "uppercase", textAlign: "center" };
 const td = { padding: "5px 4px", textAlign: "center" };
-
     ReactDOM.createRoot(document.getElementById("root")).render(<App />);
   </script>
   <script>

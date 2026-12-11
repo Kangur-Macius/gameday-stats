@@ -1,6 +1,6 @@
-# Game Day — Bentleigh Greens FC
+# Game Day — Dandenong City SC
 
-A Progressive Web App matchday stats tracker for Bentleigh Greens FC.
+A Progressive Web App matchday stats tracker for Dandenong City SC.
 
 ## What's included in this build
 - Accurate timestamp-based match timer (fixes clock drift at half time)
