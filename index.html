@@ -52,8 +52,11 @@ const OPPOSITION_TEAMS = [
   "", "Altona Magic", "Avondale", "Brunswick Juventus", "George Cross",
   "Heidelberg Utd", "Hume City", "Melbourne City", "Melbourne Knights",
   "Northcote City", "Oakleigh Cannons", "Preston Lions", "South Melbourne",
-  "St Albans", "Other"
+  "St Albans", "Friendly"
 ];
+// Friendly matches allow a bigger bench (20 total) and rolling subs
+const isFriendlyName = (name) => name === "Friendly";
+const benchCountFor = (awayName) => isFriendlyName(awayName) ? 9 : 6;
 
 // Returns array of 10 position labels (slots 2-11, after GK) for a formation
 function getFormationPositions(formation) {
@@ -87,13 +90,13 @@ const initialStarting = [
   makePlayer(1,  1,  "", "gk"),
   ...Array.from({ length: 10 }, (_, i) => makePlayer(i + 2, i + 2, "", "outfield")),
 ];
-// 6 subs: slot 1 is GK, rest outfield
-const initialSubs17 = [
+// Up to 9 bench slots (slot 1 GK, rest outfield) — 6 used normally, 9 in friendlies (20 total)
+const initialSubs = [
   makePlayer(12, 12, "", "gk"),
-  ...Array.from({ length: 5 }, (_, i) => makePlayer(i + 13, i + 13, "", "outfield")),
+  ...Array.from({ length: 8 }, (_, i) => makePlayer(i + 13, i + 13, "", "outfield")),
 ];
 
-const initialHomePlayers = [...initialStarting, ...initialSubs17];
+const initialHomePlayers = [...initialStarting, ...initialSubs];
 const initialHomeTeamStats = { corners: 0, subs: 0, penalties: 0, insideBox: 0, outsideBox: 0, entry18: 0 };
 const initialAwayTeamStats = { goals: 0, shotsOn: 0, shotsOff: 0, corners: 0, fouls: 0, yellow: 0, red: 0, offsides: 0, subs: 0, penalties: 0, insideBox: 0, outsideBox: 0, entry18: 0 };
 
@@ -223,7 +226,7 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
   );
 
   const starting = localPlayers.slice(0, 11);
-  const subs     = localPlayers.slice(11, 17);
+  const subs     = localPlayers.slice(11, 11 + benchCountFor(localAway));
 
   const posColors = { GK: GOLD, DEF: "#5dade2", MID: ACCENT, ATT: "#e74c3c", SUB: "#aaa" };
 
@@ -391,7 +394,7 @@ function SettingsPage({ homePlayers, setHomePlayers, homeTeamName, setHomeTeamNa
 
 function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, awayFormation, isHomeGame, homeTeam, awayTeam, subs, shotMap, entry18Log, onClose }) {
   const starters = homePlayers.slice(0, 11);
-  const bench    = homePlayers.slice(11, 17);
+  const bench    = homePlayers.slice(11, 11 + benchCountFor(awayTeamName));
 
   const homeGoals      = homePlayers.reduce((a, p) => a + p.goals, 0);
   const homeShotsOn    = homePlayers.reduce((a, p) => a + p.shots, 0);
@@ -730,16 +733,19 @@ function SubsIcon() {
 
 function HalfTimeReportOverlay({ homeTeamName, awayTeamName, isHomeGame, homeGoals, homeShotsTotal, homeShotsOn, homeFouls, homeYellow, homeRed, homeOffsides, homeCorners, homePenalties, homeInsideBox, homeOutsideBox, homeEntry18, awayTeam, onClose }) {
   const [confirmingClose, setConfirmingClose] = useState(false);
-  const leftName  = isHomeGame ? homeTeamName : awayTeamName;
-  const rightName = isHomeGame ? awayTeamName : homeTeamName;
-  const leftScore = isHomeGame ? homeGoals : awayTeam.goals;
-  const rightScore= isHomeGame ? awayTeam.goals : homeGoals;
+  // Our team (home values) sits on the left for home games, the right for away games
+  const ourOnLeft = isHomeGame;
+  const leftName  = ourOnLeft ? homeTeamName : awayTeamName;
+  const rightName = ourOnLeft ? awayTeamName : homeTeamName;
+  const leftScore = ourOnLeft ? homeGoals : awayTeam.goals;
+  const rightScore= ourOnLeft ? awayTeam.goals : homeGoals;
 
+  // StatRow receives our value (home) and their value (away); it places them by venue
   const StatRow = ({ label, home, away }) => (
     <div style={{ display: "flex", alignItems: "center", padding: "6px 0", borderBottom: `1px solid ${BORDER}` }}>
-      <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{home}</div>
+      <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{ourOnLeft ? home : away}</div>
       <div style={{ width: 90, textAlign: "center", fontSize: 10, color: "#7a9fc8", letterSpacing: 1 }}>{label.toUpperCase()}</div>
-      <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{away}</div>
+      <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{ourOnLeft ? away : home}</div>
     </div>
   );
 
@@ -772,11 +778,11 @@ function HalfTimeReportOverlay({ homeTeamName, awayTeamName, isHomeGame, homeGoa
           </div>
         </div>
 
-        {/* Side headers */}
+        {/* Side headers — our team (blue) on the correct side for the venue */}
         <div style={{ display: "flex", marginBottom: 4 }}>
-          <div style={{ flex: 1, textAlign: "center", fontSize: 10, color: ACCENT, fontWeight: 700, letterSpacing: 1 }}>{homeTeamName.toUpperCase()}</div>
+          <div style={{ flex: 1, textAlign: "center", fontSize: 10, color: ourOnLeft ? ACCENT : GOLD, fontWeight: 700, letterSpacing: 1 }}>{leftName.toUpperCase()}</div>
           <div style={{ width: 90 }}></div>
-          <div style={{ flex: 1, textAlign: "center", fontSize: 10, color: GOLD, fontWeight: 700, letterSpacing: 1 }}>{awayTeamName.toUpperCase()}</div>
+          <div style={{ flex: 1, textAlign: "center", fontSize: 10, color: ourOnLeft ? GOLD : ACCENT, fontWeight: 700, letterSpacing: 1 }}>{rightName.toUpperCase()}</div>
         </div>
 
         {/* Team totals comparison */}
@@ -791,9 +797,9 @@ function HalfTimeReportOverlay({ homeTeamName, awayTeamName, isHomeGame, homeGoa
           <StatRow label="Yellow" home={homeYellow} away={awayTeam.yellow} />
           <StatRow label="Red" home={homeRed} away={awayTeam.red} />
           <div style={{ display: "flex", alignItems: "center", padding: "6px 0" }}>
-            <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{homeOffsides}</div>
+            <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{ourOnLeft ? homeOffsides : awayTeam.offsides}</div>
             <div style={{ width: 90, textAlign: "center", fontSize: 10, color: "#7a9fc8", letterSpacing: 1 }}>OFFSIDES</div>
-            <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{awayTeam.offsides}</div>
+            <div style={{ flex: 1, textAlign: "center", fontSize: 16, fontWeight: 700, color: "#fff" }}>{ourOnLeft ? awayTeam.offsides : homeOffsides}</div>
           </div>
         </div>
 
@@ -815,6 +821,16 @@ function HalfTimeReportOverlay({ homeTeamName, awayTeamName, isHomeGame, homeGoa
     </div>
   );
 }
+
+const PitchBadge = ({ on }) => (
+  <span style={{
+    marginLeft: 6, fontSize: 8.5, fontWeight: 800, letterSpacing: 0.5,
+    padding: "1px 4px", borderRadius: 4, verticalAlign: "middle",
+    background: on ? "#12402a" : "#2a2f36",
+    color: on ? "#2ecc71" : "#8e99a4",
+    border: `1px solid ${on ? "#1e6b45" : "#3a4048"}`
+  }}>{on ? "ON" : "OFF"}</span>
+);
 
 const YellowCardIcon = () => <svg viewBox="0 0 18 24" width="11" height="16" style={{verticalAlign:"middle",marginRight:4}}><rect x="1" y="1" width="16" height="22" rx="2" fill="#f0c040"/></svg>;
 const RedCardIcon    = () => <svg viewBox="0 0 18 24" width="11" height="16" style={{verticalAlign:"middle",marginRight:4}}><rect x="1" y="1" width="16" height="22" rx="2" fill="#c0392b"/></svg>;
@@ -1756,8 +1772,11 @@ function App() {
                     borderTop: `1px solid ${BORDER}`,
                     background: i % 2 === 0 ? "transparent" : "#102640"
                   }}>
-                    <td style={{ ...td, color: p.role === "gk" ? GOLD : ACCENT, fontWeight: 700 }}>{p.number}</td>
-                    <td style={{ ...td, textAlign: "left", color: p.role === "gk" ? GOLD : "#e8f5ee", fontWeight: p.role === "gk" ? 700 : 400 }}>{p.name || (p.role === "gk" ? "GK" : `Player ${p.number}`)}</td>
+                    <td style={{ ...td, color: p.role === "gk" ? GOLD : ACCENT, fontWeight: 700, opacity: onPitchIds.has(p.id) ? 1 : 0.5 }}>{p.number}</td>
+                    <td style={{ ...td, textAlign: "left", color: p.role === "gk" ? GOLD : "#e8f5ee", fontWeight: p.role === "gk" ? 700 : 400, opacity: onPitchIds.has(p.id) ? 1 : 0.5 }}>
+                      {p.name || (p.role === "gk" ? "GK" : `Player ${p.number}`)}
+                      <PitchBadge on={onPitchIds.has(p.id)} />
+                    </td>
                     <td style={td}><TapCell value={p.shots}     onInc={() => incPlayer(p.id, "shots")}     color="#5dade2" /></td>
                     <td style={td}><TapCell value={p.offtarget} onInc={() => incPlayer(p.id, "offtarget")} color="#8e99a4" /></td>
                     <td style={td}><TapCell value={p.goals}     onInc={() => incPlayer(p.id, "goals")}     color={ACCENT} /></td>
@@ -1793,13 +1812,16 @@ function App() {
                 </tr>
               </thead>
               <tbody>
-                {homePlayers.slice(11, 17).map((p, i) => (
+                {homePlayers.slice(11, 11 + benchCountFor(awayTeamName)).map((p, i) => (
                   <tr key={p.id} style={{
                     borderTop: `1px solid ${BORDER}`,
                     background: i % 2 === 0 ? "transparent" : "#102640"
                   }}>
-                    <td style={{ ...td, color: p.role === "gk" ? GOLD : ACCENT, fontWeight: 700 }}>{p.number}</td>
-                    <td style={{ ...td, textAlign: "left", color: p.role === "gk" ? GOLD : "#e8f5ee", fontWeight: p.role === "gk" ? 700 : 400 }}>{p.name || (p.role === "gk" ? "GK" : `Sub ${i + 1}`)}</td>
+                    <td style={{ ...td, color: p.role === "gk" ? GOLD : ACCENT, fontWeight: 700, opacity: onPitchIds.has(p.id) ? 1 : 0.5 }}>{p.number}</td>
+                    <td style={{ ...td, textAlign: "left", color: p.role === "gk" ? GOLD : "#e8f5ee", fontWeight: p.role === "gk" ? 700 : 400, opacity: onPitchIds.has(p.id) ? 1 : 0.5 }}>
+                      {p.name || (p.role === "gk" ? "GK" : `Sub ${i + 1}`)}
+                      <PitchBadge on={onPitchIds.has(p.id)} />
+                    </td>
                     <td style={td}><TapCell value={p.shots}     onInc={() => incPlayer(p.id, "shots")}     color="#5dade2" /></td>
                     <td style={td}><TapCell value={p.offtarget} onInc={() => incPlayer(p.id, "offtarget")} color="#8e99a4" /></td>
                     <td style={td}><TapCell value={p.goals}     onInc={() => incPlayer(p.id, "goals")}     color={ACCENT} /></td>
@@ -1819,7 +1841,7 @@ function App() {
         <div style={{ background: CARD_BG, borderRadius: 10, padding: "12px 14px", marginBottom: 14, border: `1px solid ${BORDER}` }}>
           {sectionHeader("🔄 Substitutions")}
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 10 }}>
-            {/* Player Off — from Starting XI */}
+            {/* Player Off — anyone currently on the pitch */}
             <select
               value={subForm.out}
               onChange={e => setSubForm(f => ({
@@ -1835,13 +1857,13 @@ function App() {
               }}
             >
               <option value="">↓ Player Off</option>
-              {homePlayers.slice(0, 11).map(p => (
+              {homePlayers.filter(p => onPitchIds.has(p.id)).map(p => (
                 <option key={p.id} value={p.name || `Player ${p.number}`} style={{ color: "#fff" }}>
                   {p.number}. {p.name || (p.role === "gk" ? "GK" : `Player ${p.number}`)}
                 </option>
               ))}
             </select>
-            {/* Player On — from Bench */}
+            {/* Player On — bench (friendly: rolling, anyone off the pitch can return) */}
             <select
               value={subForm.in}
               onChange={e => setSubForm(f => ({
@@ -1857,7 +1879,7 @@ function App() {
               }}
             >
               <option value="">↑ Player On</option>
-              {homePlayers.slice(11, 17).map(p => (
+              {homePlayers.slice(0, 11 + benchCountFor(awayTeamName)).filter(p => !onPitchIds.has(p.id)).map(p => (
                 <option key={p.id} value={p.name || `Sub ${p.number}`} style={{ color: "#fff" }}>
                   {p.number}. {p.name || (p.role === "gk" ? "GK" : `Sub ${p.number}`)}
                 </option>

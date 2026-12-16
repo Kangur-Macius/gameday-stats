@@ -1,4 +1,4 @@
-const CACHE_NAME = 'game-day-v35';
+const CACHE_NAME = 'game-day-v38';
 
 const ASSETS = [
   './',
