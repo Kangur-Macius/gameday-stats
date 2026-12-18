@@ -962,7 +962,7 @@ function App() {
       const next = { ...prev };
       if (detail.onTarget) next.shotsOn = prev.shotsOn + 1;
       else next.shotsOff = prev.shotsOff + 1;
-      if (detail.insideBox) { next.insideBox = prev.insideBox + 1; next.entry18 = prev.entry18 + 1; }
+      if (detail.insideBox) next.insideBox = prev.insideBox + 1;
       else next.outsideBox = prev.outsideBox + 1;
       if (detail.goal && detail.onTarget) next.goals = prev.goals + 1;
       return next;
@@ -981,12 +981,11 @@ function App() {
       if (detail.goal && detail.onTarget) updated.goals = p.goals + 1;
       return updated;
     }));
-    // Box counts are team-level; inside-box shots also count as an Entry 18 Yd
+    // Box counts are team-level (Entry 18 is tracked separately via its own flow)
     setHomeTeam(prev => ({
       ...prev,
       insideBox: detail.insideBox ? prev.insideBox + 1 : prev.insideBox,
       outsideBox: !detail.insideBox ? prev.outsideBox + 1 : prev.outsideBox,
-      entry18: detail.insideBox ? prev.entry18 + 1 : prev.entry18,
     }));
   };
 
