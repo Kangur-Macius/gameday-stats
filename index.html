@@ -435,11 +435,14 @@ function ReportPage({ homePlayers, homeTeamName, awayTeamName, homeFormation, aw
         }
       `}</style>
 
-      {/* Header */}
+      {/* Header — sticky, clears the iOS status bar via safe-area inset */}
       <div className="no-print" style={{
         background: `linear-gradient(135deg, ${BG_GREEN} 0%, #0a2a4d 100%)`,
-        padding: "14px 20px", borderBottom: `2px solid ${ACCENT}`,
-        display: "flex", alignItems: "center", justifyContent: "space-between"
+        paddingTop: "calc(14px + env(safe-area-inset-top))",
+        paddingBottom: 14, paddingLeft: 20, paddingRight: 20,
+        borderBottom: `2px solid ${ACCENT}`,
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        position: "sticky", top: 0, zIndex: 50
       }}>
         <div>
           <div style={{ fontFamily: "'Impact',sans-serif", fontSize: 20, letterSpacing: 4, color: "#fff" }}>MATCH REPORT</div>
